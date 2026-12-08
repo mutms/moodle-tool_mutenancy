@@ -95,11 +95,7 @@ final class tenancy_test extends \advanced_testcase {
     }
 
     public function test_is_active(): void {
-        if (defined('TEST_MUTENANCY_INIT_ACTIVATE') && constant('TEST_MUTENANCY_INIT_ACTIVATE')) {
-            $this->assertTrue(tenancy::is_active());
-        } else {
-            $this->assertFalse(tenancy::is_active());
-        }
+        $this->assertFalse(tenancy::is_active());
 
         tenancy::activate();
         $this->assertTrue(tenancy::is_active());
