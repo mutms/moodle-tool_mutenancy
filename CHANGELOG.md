@@ -29,6 +29,7 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 - _tool_mutenancy_allocate_user_ web service received user id and tenant id swapped
 - wrong page and return URLs of authentication and appearance forms
 - theme caches were not reset when appearance overrides were removed
+- installation into existing Moodle sites failed because of the removed _moodlenetprofile_ user field (reported by Sam)
 
 ### Security
 
