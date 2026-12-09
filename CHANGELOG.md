@@ -6,7 +6,9 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 
 ## [Unreleased](https://github.com/mutms/moodle-tool_mutenancy/compare/v5.1.10.01...MOODLE_501_STABLE)
 
-- No changes
+### Changed
+
+- explanation of tenant separation when moving users
 
 ## [v5.1.10.01](https://github.com/mutms/moodle-tool_mutenancy/compare/v5.1.9.01...v5.1.10.01) - 2026-12-04
 
