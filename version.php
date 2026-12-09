@@ -28,7 +28,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /** @var stdClass $plugin */
 $plugin->component = 'tool_mutenancy';
-$plugin->version = 2026120553;
+$plugin->version = 2026120953;
 $plugin->requires = 2026100502;
 $plugin->supported = [503, 503];
 

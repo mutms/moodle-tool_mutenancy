@@ -31,6 +31,8 @@
  * @return true
  */
 function xmldb_tool_mutenancy_upgrade($oldversion): bool {
+    global $DB;
+
     if ($oldversion < 2026111653) {
         // Standard cohort management is not usable with tenants,
         // the same takeover is enabled in \tool_mutenancy\local\tenancy::activate().
@@ -57,6 +59,18 @@ function xmldb_tool_mutenancy_upgrade($oldversion): bool {
         }
 
         upgrade_plugin_savepoint(true, 2026112653, 'tool', 'mutenancy');
+    }
+
+    if ($oldversion < 2026120953) {
+        // Remove tenant brand colours saved before the colour validation was strict.
+        $records = $DB->get_records('tool_mutenancy_config', ['plugin' => 'theme_boost', 'name' => 'brandcolor']);
+        foreach ($records as $record) {
+            if (!\tool_mutenancy\local\appearance::is_valid_color((string)$record->value)) {
+                $DB->delete_records('tool_mutenancy_config', ['id' => $record->id]);
+            }
+        }
+
+        upgrade_plugin_savepoint(true, 2026120953, 'tool', 'mutenancy');
     }
 
     return true;
