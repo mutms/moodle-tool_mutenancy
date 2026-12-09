@@ -62,10 +62,11 @@ function xmldb_tool_mutenancy_upgrade($oldversion): bool {
     }
 
     if ($oldversion < 2026120953) {
-        // Remove tenant brand colours saved before the colour validation was strict.
+        // Remove tenant brand colours saved before the colour validation was strict, empty value is a valid override.
         $records = $DB->get_records('tool_mutenancy_config', ['plugin' => 'theme_boost', 'name' => 'brandcolor']);
         foreach ($records as $record) {
-            if (!\tool_mutenancy\local\appearance::is_valid_color((string)$record->value)) {
+            $value = (string)$record->value;
+            if ($value !== '' && !\tool_mutenancy\local\appearance::is_valid_color($value)) {
                 $DB->delete_records('tool_mutenancy_config', ['id' => $record->id]);
             }
         }
