@@ -29,3 +29,7 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 - _tool_mutenancy_allocate_user_ web service received user id and tenant id swapped
 - wrong page and return URLs of authentication and appearance forms
 - theme caches were not reset when appearance overrides were removed
+
+### Security
+
+- low severity XSS via tenant brand colour, affects only sites that created new roles with _tool/mutenancy:configappearance_ capability and assigned them to untrusted users; for future use the capability is now marked with XSS risk (reported by Gabriel Schmidt)
