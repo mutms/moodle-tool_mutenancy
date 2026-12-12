@@ -100,7 +100,7 @@ final class reports_test extends \advanced_testcase {
         $this->assertSame(['Gamma'], $this->get_texts($rows, 'tenant:name'));
         $rows = $this->get_rows($report, new request(['tenant:id' => ['from' => (int)$tenant2->id, 'to' => (int)$tenant2->id]]));
         $this->assertSame(['Beta'], $this->get_texts($rows, 'tenant:name'));
-        $column = tenants::make_inspector()->get_selector_columns('tenant:id')['tenant:id'];
+        $column = tenants::make_definition()->get_selector_columns('tenant:id')['tenant:id'];
         $this->assertSame('Tenant ID', $column->get_title());
 
         $this->setUser($this->getDataGenerator()->create_user());

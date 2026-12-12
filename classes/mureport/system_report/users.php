@@ -165,7 +165,7 @@ final class users extends system_report {
     #[\Override]
     protected function define_columns(string $selector): array {
         if ($selector === 'auser:identityfields') {
-            if ($this->is_inspectmode()) {
+            if ($this->is_definition_only()) {
                 $title = new lang_string('identityfields', 'tool_mureport');
                 return [new column('auser', 'identityfields', $title, column::TYPE_PLACEHOLDER)];
             }
@@ -184,7 +184,7 @@ final class users extends system_report {
         if ($selector === 'auser:fullname') {
             $columns['auser:fullname']->set_default_formatter('picturelinkstatus');
         }
-        if ($selector === 'auser:actions' && !$this->is_inspectmode()) {
+        if ($selector === 'auser:actions' && !$this->is_definition_only()) {
             $this->define_actions($columns['auser:actions']);
         }
         return $columns;
